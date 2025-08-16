@@ -1,0 +1,32 @@
+import discord
+from discord.ext import commands
+
+# Remplace par ton prefix et ton token
+bot = commands.Bot(command_prefix="!", intents=discord.Intents.all())
+
+@bot.event
+async def on_ready():
+    print(f"✅ Connecté en tant que {bot.user}")
+
+@bot.command()
+@commands.has_permissions(administrator=True)
+async def createroles(ctx):
+    """Créer automatiquement des rôles prédéfinis"""
+
+    roles = [
+        ("👑 Fondateur", discord.Colour.red()),
+        ("🛡️ Administrateur", discord.Colour.orange()),
+        ("🔧 Modérateur", discord.Colour.blue()),
+        ("🤖 Bot", discord.Colour.purple()),
+        ("💎 VIP", discord.Colour.gold()),
+        ("🔥 Membre Actif", discord.Colour.green()),
+        ("🌱 Nouveau", discord.Colour.light_grey())
+    ]
+
+    for name, color in roles:
+        await ctx.guild.create_role(name=name, colour=color)
+        await ctx.send(f"✅ Rôle **{name}** créé !")
+
+    await ctx.send("🎉 Tous les rôles ont été créés !")
+
+bot.run("TON_TOKEN_ICI")
